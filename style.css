@@ -4,108 +4,73 @@ body {
 	background-position: center;
 	background-color: black;
 }
-.topbox {
-	/*background-color: white;  couleur de la boîte */
-	background-color: rgba(128, 128, 128, 0.5);
+
+
+body {
+	width: 95vw;
+	margin: 2.5vw;
+	/* subdivision en zone*/
+	display: grid;
+	/* définition des lignes : _2/3 pour le haut, _1/3 pour le bas */
+	grid-template-rows: 20vw 20vw 20vw;
+	/* définition des colonnes pour la ligne du haut : _1/2 gauche, _1/2 droite */
+	grid-template-columns: 1fr;
+	/* placement des zones */
+	grid-template-areas:
+		"_1box"
+		"_2box"
+		"_3box";
+	gap: 2.5vw 0vw;
+}
+._1box {
+	grid-area: _1box;
+	/*padding: _22.5vh 45vw _22.5vh 45vw;*/
+	display: grid;
+	grid-template-rows: 1fr;
+	grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+	grid-template-areas:
+		"_1holder1 _1holder2 _1holder3 _1holder4 _1holder5 _1holder6";
+	gap: 0vh 2.5vw;
 }
 
-.text {
-	color: white;
-	margin: 2px 6px;
-	/*text-align: justify;*/
+._2box {
+	grid-area: _2box;
+	/*padding: _22.5vh 45vw _22.5vh 45vw;*/
+	display: grid;
+	grid-template-rows: 1fr;
+	grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+	grid-template-areas:
+		"_2holder1 _2holder2 _2holder3 _2holder4 _2holder5 _2holder6";
+	gap: 0vh 2.5vw;
 }
 
-
-@media (orientation: landscape) {
-	body {
-		width: 95vw;
-		height: calc(100vh - 5vw);
-		margin: 2.5vw;
-		/* subdivision en zone*/
-		display: grid;
-		/* définition des lignes : 2/3 pour le haut, 1/3 pour le bas */
-		grid-template-rows: 1fr calc( ( 100vw - 7 * 2.5vw ) / 6 * 1.4 );
-		/* définition des colonnes pour la ligne du haut : 1/2 gauche, 1/2 droite */
-		grid-template-columns: 1fr;
-		/* placement des zones */
-		grid-template-areas:
-			"topbox"
-			"botbox";
-		gap: 0; /* pas d'espace entre les zones, tu peux modifier si tu veux */
-	}
-	.topbox {
-		grid-area: topbox;
-		margin: 0 0 2.5vw 0;
-	}
-	.text {
-		font-size: min(2.5vw, 30px);
-    }
-
-	.botbox {
-		grid-area: botbox;
-		/*padding: 22.5vh 45vw 22.5vh 45vw;*/
-		display: grid;
-		grid-template-rows: 1fr;
-		grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
-		grid-template-areas:
-			"holder1 holder2 holder3 holder4 holder5 holder6";
-		gap: 0vh 2.5vw;
-	}
-}
-@media (orientation: portrait) {
-	body {
-		width: calc(100vw - 5vh);
-		height: 95vh;
-		margin: 2.5vh;
-		/* subdivision en zone*/
-		display: grid;
-		/* définition des lignes : 2/3 pour le haut, 1/3 pour le bas */
-		grid-template-rows: 1fr;
-		/* définition des colonnes pour la ligne du haut : 1/2 gauche, 1/2 droite */
-		grid-template-columns: calc( ( 100vh - 7 * 2.5vh ) / 6 / 1.4 ) 1fr;
-		/* placement des zones */
-		grid-template-areas:
-			"botbox topbox";
-		gap: 0; /* pas d'espace entre les zones, tu peux modifier si tu veux */
-	}
-	.topbox {
-		grid-area: topbox;
-		margin: 0 0 0 2.5vh;
-	}
-	
-	.text {
-		font-size: 2.5vh;
-    }
-
-	.botbox {
-		grid-area: botbox;
-		/*padding: 22.5vh 45vw 22.5vh 45vw;*/
-		display: grid;
-		grid-template-rows: 1fr 1fr 1fr 1fr 1fr 1fr;
-		grid-template-columns: 1fr;
-		grid-template-areas:
-			"holder1"
-			"holder2"
-			"holder3"
-			"holder4"
-			"holder5"
-			"holder6";
-		gap: 2.5vh 0vh;
-	}
+._3box {
+	grid-area: _3box;
+	/*padding: _22.5vh 45vw _22.5vh 45vw;*/
+	display: grid;
+	grid-template-rows: 1fr;
+	grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+	grid-template-areas:
+		"_3holder1 _3holder2 _3holder3 _3holder4 _3holder5 _3holder6";
+	gap: 0vh 2.5vw;
 }
 
 
-.holder1, .holder2, .holder3, .holder4, .holder5, .holder6{
+._1holder1, ._1holder2, ._1holder3, ._1holder4, ._1holder5, ._1holder6, 
+._2holder1, ._2holder2, ._2holder3, ._2holder4, ._2holder5, ._2holder6,
+._3holder1, ._3holder2, ._3holder3, ._3holder4, ._3holder5, ._3holder6 {
 	/*background-size: contain;*/
+	text-decoration: none;
 	background-size: cover;
 	cursor: pointer;
 	color: rgba(250, 250, 250, 0.5);
-	font-size: max(10vw,10vh);
+	font-size: max(3vw,3vh);
 	display: flex;
 	background-position: center;
 	justify-content: center; /* vertical */
     align-items: center;     /* horizontal */
 	user-select: none;
+	text-align: center;
 	outline: 4px solid transparent;  /* bordure invisible au départ */
     transition: outline 0.05s ease;  effet fluide */
 	-webkit-tap-highlight-color: transparent; /* iOS / Chrome */
@@ -113,41 +78,77 @@ body {
 }
 
 @media (hover: hover) and (pointer: fine) {
-	.holder1:hover, .holder2:hover, .holder3:hover, .holder4:hover, .holder5:hover, .holder6:hover {
+	._1holder1:hover, ._1holder2:hover, ._1holder3:hover, ._1holder4:hover, ._1holder5:hover, ._1holder6:hover,
+	._2holder1:hover, ._2holder2:hover, ._2holder3:hover, ._2holder4:hover, ._2holder5:hover, ._2holder6:hover,
+	._3holder1:hover, ._3holder2:hover, ._3holder3:hover, ._3holder4:hover, ._3holder5:hover, ._3holder6:hover {
 		outline: 4px solid rgba(250, 250, 250, 0.5);         /* couleur et apparition au survol */
 	}
 }
 
-.holder1:active, .holder2:active, .holder3:active, .holder4:active, .holder5:active, .holder6:active {
+._1holder1:active, ._1holder2:active, ._1holder3:active, ._1holder4:active, ._1holder5:active, ._1holder6:active,
+._2holder1:active, ._2holder2:active, ._2holder3:active, ._2holder4:active, ._2holder5:active, ._2holder6:active,
+._3holder1:active, ._3holder2:active, ._3holder3:active, ._3holder4:active, ._3holder5:active, ._3holder6:active {
     outline: 4px solid rgba(250, 250, 250, 0.5);        /* couleur et apparition au survol */
 }
 
-.holder1{
-	grid-area: holder1;
+._1holder1{
+	grid-area: _1holder1;
     /*background-color: white;*/
 }
-.holder2{
-	grid-area: holder2;
+._1holder2{
+	grid-area: _1holder2;
 }
-.holder3{
-	grid-area: holder3;
+._1holder3{
+	grid-area: _1holder3;
 }
-.holder4{
-	grid-area: holder4;
+._1holder4{
+	grid-area: _1holder4;
 }
-.holder5{
-	grid-area: holder5;
+._1holder5{
+	grid-area: _1holder5;
 }
-.holder6{
-	grid-area: holder6;
+._1holder6{
+	grid-area: _1holder6;
 }
 
-.overlay {
-    position: fixed;
-    bottom: 0;
-    right: 0;
-    padding: max(0.625vw,0.625vh);
-    color: white;
-	font-size: max(1vw,1vh);
-    background: rgba(0,0,0,0);
+
+._2holder1{
+	grid-area: _2holder1;
+    /*background-color: white;*/
+}
+._2holder2{
+	grid-area: _2holder2;
+}
+._2holder3{
+	grid-area: _2holder3;
+}
+._2holder4{
+	grid-area: _2holder4;
+}
+._2holder5{
+	grid-area: _2holder5;
+}
+._2holder6{
+	grid-area: _2holder6;
+}
+
+
+._3holder1{
+	grid-area: _3holder1;
+    /*background-color: white;*/
+}
+._3holder2{
+	grid-area: _3holder2;
+}
+._3holder3{
+	grid-area: _3holder3;
+}
+._3holder4{
+	grid-area: _3holder4;
+}
+._3holder5{
+	grid-area: _3holder5;
+}
+._3holder6{
+	grid-area: _3holder6;
 }

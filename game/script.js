@@ -3,9 +3,10 @@ window.addEventListener("hashchange", () => {
     location.reload();
 });
 // Récupère le hash dans l’URL (ex: "#1") auquel est retiré le "#"
-const hash = window.location.hash.substring(1);
-const ListOfAllEpisode = ["french1","feur"];
-if(!ListOfAllEpisode.includes(hash)) {
+const langHash = window.location.hash.substring(1);
+const hash = window.location.hash.substring(3);
+const ListOfAllEpisode = ["fr1"];
+if(!ListOfAllEpisode.includes(langHash)) {
 	document.querySelector(".text").innerHTML = `Welcome to the official website of The Right Order. To load an episode, add this to the URL of the page : <br><span style="color:#BAF6FF;">#[language][episode]</span><br><br>For example, to load the <span style="color:#BAF6FF;">French version</span> of <span style="color:#BAF6FF;">epidode 1</span>, the url must be :<br>therightorder.github.io<span style="color:#BAF6FF;">#french1</span>`;
 }
 document.body.style.backgroundImage = `url("episodes/${hash}/background.png")`;
@@ -95,7 +96,7 @@ function loadData(file) {
     };
     document.body.appendChild(script);
 }
-loadData(`episodes/${hash}/data.js`); 
+loadData(`episodes/${hash}/data-${langHash}.js`); 
 
 function devtool() {
     const script = document.createElement("script");
